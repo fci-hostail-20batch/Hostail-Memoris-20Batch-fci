@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>হাস্টেল মেমরিস - বন্ধুদের স্মৃতির অ্যালবাম</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --bg-elevated: #1a1a22;
+      --card: #1e1e28;
+      --card-hover: #252532;
+      --border: #2e2e3e;
+      --text: #f5f5f5;
+      --text-muted: #9a9aa3;
+      --text-dim: #6b6b7a;
+      --accent: #fca311;
+      --accent-hover: #e8920a;
+      --accent-light: #fca31120;
+      --danger: #e84545;
+      --success: #22c55e;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 8px 48px rgba(0,0,0,0.5);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --transition: 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+      --font-bn: 'Noto Sans Bengali', system-ui, sans-serif;
+      --font-ui: 'Inter', system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8f8fa;
+        --bg-elevated: #ffffff;
+        --card: #ffffff;
+        --card-hover: #f0f0f5;
+        --border: #e0e0e8;
+        --text: #1a1a22;
+        --text-muted: #6b6b7a;
+        --text-dim: #9a9aa3;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: var(--font-bn), var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem; z-index: 10000;
+      padding: 0.75rem 1.5rem; background: var(--accent); color: var(--bg);
+      border-radius: 8px; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(var(--bg-elevated), 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none; color: var(--text);
+      font-family: var(--font-bn); font-weight: 600; font-size: 1.25rem;
+    }
+
+    .logo-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ff8c00);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--bg); font-size: 1.25rem;
+    }
+
+    .logo span { letter-spacing: 0.5px; }
+
+    .header-actions {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.625rem 1.25rem; border-radius: 8px;
+      font-family: var(--font-bn), var(--font-ui); font-weight: 500; font-size: 0.875rem;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--card-hover); border-color: var(--accent); }
+
+    .btn-icon {
+      width: 40px; height: 40px; padding: 0; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-icon:hover { background: var(--card-hover); border-color: var(--accent); color: var(--accent); }
+
+    main { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    .hero {
+      text-align: center; padding: 3rem 1rem; margin-bottom: 1rem;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1rem; border-radius: 100px;
+      background: var(--accent-light); color: var(--accent);
+      font-size: 0.875rem; font-weight: 500; margin-bottom: 1.5rem;
+      border: 1px solid var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-bn); font-weight: 300; font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2; margin-bottom: 1rem; letter-spacing: -0.02em;
+    }
+
+    .hero h1 .accent { color: var(--accent); font-weight: 400; }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--text-muted);
+      max-width: 600px; margin: 0 auto 2rem; line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+      margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+
+    .stat { text-align: center; }
+
+    .stat-value {
+      font-family: var(--font-ui); font-weight: 600; font-size: 2rem; color: var(--accent);
+    }
+
+    .stat-label { font-size: 0.875rem; color: var(--text-dim); margin-top: 0.25rem; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+      justify-content: space-between; margin-bottom: 2rem;
+      padding: 1.25rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .search-box { flex: 1; min-width: 200px; position: relative; }
+
+    .search-box input {
+      width: 100%; padding: 0.75rem 1rem 0.75rem 2.75rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-family: inherit; font-size: 0.9375rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-box input:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .search-box svg {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; color: var(--text-dim); pointer-events: none;
+    }
+
+    .filter-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .filter-select {
+      padding: 0.75rem 2.5rem 0.75rem 1rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-family: inherit; font-size: 0.9375rem;
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a9aa3' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.75rem center;
+      transition: border-color var(--transition);
+    }
+
+    .filter-select:focus { outline: none; border-color: var(--accent); }
+
+    .view-toggle { display: flex; gap: 0.25rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.25rem; }
+    .view-toggle button {
+      padding: 0.5rem 0.75rem; background: transparent; border: none; border-radius: 6px;
+      color: var(--text-dim); cursor: pointer; transition: all var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .view-toggle button.active { background: var(--accent); color: var(--bg); }
+    .view-toggle button:hover:not(.active) { color: var(--text); background: var(--card); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid.list-view {
+      grid-template-columns: 1fr;
+    }
+
+    .memory-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: all var(--transition); cursor: pointer;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px); box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .memory-card:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+
+    .card-media {
+      position: relative; aspect-ratio: 4/3; overflow: hidden;
+      background: var(--bg-elevated);
+    }
+
+    .card-media img, .card-media video {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s var(--transition);
+    }
+
+    .memory-card:hover .card-media img,
+    .memory-card:hover .card-media video {
+      transform: scale(1.05);
+    }
+
+    .card-badge {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      padding: 0.25rem 0.625rem; border-radius: 100px;
+      font-size: 0.6875rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; backdrop-filter: blur(8px);
+    }
+
+    .badge-photo { background: rgba(34, 197, 94, 0.9); color: white; }
+    .badge-video { background: rgba(232, 69, 69, 0.9); color: white; }
+
+    .card-play {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.4); opacity: 0; transition: opacity var(--transition);
+    }
+
+    .memory-card:hover .card-play { opacity: 1; }
+
+    .play-btn {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--accent); color: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      transform: scale(0.9); transition: transform var(--transition);
+    }
+
+    .memory-card:hover .play-btn { transform: scale(1); }
+
+    .play-btn svg { width: 24px; height: 24px; margin-left: 3px; }
+
+    .card-favorite {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1); color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all var(--transition);
+      opacity: 0; transform: translateY(-4px);
+    }
+
+    .memory-card:hover .card-favorite { opacity: 1; transform: translateY(0); }
+
+    .card-favorite:hover, .card-favorite.active {
+      background: var(--danger); border-color: var(--danger); color: white;
+    }
+
+    .card-favorite svg { width: 18px; height: 18px; }
+
+    .card-info { padding: 1rem; }
+
+    .card-title {
+      font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.5rem;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      font-size: 0.75rem; color: var(--text-dim);
+    }
+
+    .card-meta span { display: flex; align-items: center; gap: 0.375rem; }
+    .card-meta svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .list-view .memory-card {
+      display: grid; grid-template-columns: 200px 1fr; aspect-ratio: auto;
+    }
+
+    .list-view .card-media { aspect-ratio: 4/3; border-radius: 0; }
+    .list-view .card-info { display: flex; flex-direction: column; justify-content: center; padding: 1.25rem; }
+    .list-view .card-title { font-size: 1rem; -webkit-line-clamp: 1; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem; opacity: 0; visibility: hidden; transition: all 0.3s var(--transition);
+    }
+
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      position: relative; max-width: 90vw; max-height: 90vh;
+      transform: scale(0.95); transition: transform 0.3s var(--transition);
+    }
+
+    .modal-overlay.open .modal { transform: scale(1); }
+
+    .modal-close {
+      position: absolute; top: -56px; right: 0;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition); z-index: 10;
+    }
+
+    .modal-close:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+    .modal-media { max-width: 90vw; max-height: 80vh; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+
+    .modal-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition); z-index: 5;
+    }
+
+    .modal-nav:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .modal-nav.prev { left: -80px; }
+    .modal-nav.next { right: -80px; }
+    .modal-nav svg { width: 24px; height: 24px; }
+
+    .modal-info {
+      position: absolute; bottom: -100px; left: 0; right: 0; text-align: center;
+      color: var(--text-muted); font-size: 0.9375rem; font-family: var(--font-bn);
+    }
+
+    .modal-counter {
+      position: absolute; bottom: -130px; left: 50%; transform: translateX(-50%);
+      color: var(--text-dim); font-size: 0.875rem;
+    }
+
+    .info-panel {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 1100;
+      width: 380px; max-width: 100vw;
+      background: var(--card); border-left: 1px solid var(--border);
+      transform: translateX(100%); transition: transform 0.35s var(--transition);
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+
+    .info-panel.open { transform: translateX(0); }
+
+    .info-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem; border-bottom: 1px solid var(--border);
+    }
+
+    .info-header h3 { font-weight: 500; font-size: 1rem; }
+
+    .info-content { flex: 1; padding: 1.25rem; }
+
+    .info-section { margin-bottom: 1.5rem; }
+
+    .info-section h4 { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 0.75rem; }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .info-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+
+    .info-item.full-width { grid-column: 1 / -1; }
+
+    .info-label { font-size: 0.6875rem; color: var(--text-dim); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .info-value { font-size: 0.875rem; color: var(--text); word-break: break-word; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .tag {
+      padding: 0.25rem 0.625rem; border-radius: 100px;
+      background: var(--accent-light); color: var(--accent);
+      font-size: 0.75rem; font-weight: 500; border: 1px solid var(--accent);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 4rem 2rem;
+    }
+
+    .empty-state svg { width: 64px; height: 64px; color: var(--text-dim); margin-bottom: 1rem; opacity: 0.5; }
+    .empty-state h3 { font-weight: 400; margin-bottom: 0.5rem; }
+    .empty-state p { color: var(--text-dim); }
+
+    footer {
+      margin-top: 4rem; padding: 2rem 1.5rem; text-align: center;
+      border-top: 1px solid var(--border); color: var(--text-dim);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 1024px) {
+      .modal-nav.prev { left: -70px; width: 48px; height: 48px; }
+      .modal-nav.next { right: -70px; width: 48px; height: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 2rem 1rem; }
+      .hero-stats { gap: 1.5rem; }
+      .stat-value { font-size: 1.5rem; }
+      
+      .controls { flex-direction: column; align-items: stretch; }
+      .search-box { min-width: 0; }
+      .filter-group { justify-content: space-between; }
+      .filter-select { flex: 1; min-width: 120px; }
+      
+      .grid { grid-template-columns: 1fr; }
+      
+      .list-view .memory-card { grid-template-columns: 1fr; }
+      .list-view .card-media { aspect-ratio: 16/9; }
+      
+      .modal-close { top: -50px; right: 0; }
+      .modal-nav { display: none; }
+      .modal-info { bottom: -80px; font-size: 0.875rem; }
+      .modal-counter { bottom: -105px; }
+      
+      .info-panel { width: 100vw; }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 0.75rem 1rem; }
+      main { padding: 1.5rem 1rem; }
+      .hero h1 { font-size: 1.75rem; }
+      .hero p { font-size: 0.9375rem; }
+      .stat-value { font-size: 1.25rem; }
+      .card-title { font-size: 0.875rem; }
+      .info-panel { width: 100vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    .loading { display: flex; align-items: center; justify-content: center; padding: 3rem; color: var(--text-dim); }
+    .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-right: 1rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+      box-shadow: var(--shadow-lg); z-index: 2000; opacity: 0; transition: all 0.3s var(--transition);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { border-color: var(--success); }
+    .toast svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .toast.success svg { color: var(--success); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">মূল কন্টেন্টে যান</a>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <span>হাস্টেল মেমরিস</span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="downloadAllBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          সব ডাউনলোড
+        </button>
+        <button class="btn btn-icon" id="themeToggle" aria-label="থিম পরিবর্তন করুন">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        প্রিমিয়াম ডিজিটাল মেমরি আর্কাইভ
+      </div>
+      <h1 id="hero-title">প্রতি মুহূর্তের একটি গল্প।<br><span class="accent">প্রতি স্মৃতি সুযোগ পায়।</span></h1>
+      <p>বন্ধুদের সাথে হাস্টেল ও কলেজ জীবনের সব সুন্দর মুহূর্ত এখানে সংরক্ষিত। উন্নত ডিজাইন, স্মুথ ভিডিও প্লে, HD ছবি এবং পূর্ণ বিবরণের সাথে।</p>
+      <div class="hero-stats" role="list" aria-label="স্ট্যাটিস্টিক্স">
+        <div class="stat" role="listitem">
+          <div class="stat-value" id="totalPhotos">0</div>
+          <div class="stat-label">ছবি</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value" id="totalVideos">0</div>
+          <div class="stat-label">ভিডিও</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value" id="totalAudio">0</div>
+          <div class="stat-label">অডিও</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value" id="totalAlbums">0</div>
+          <div class="stat-label">অ্যালবাম</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-value" id="totalSize">0 GB</div>
+          <div class="stat-label">মোট আকার</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls" role="search" aria-label="ফিল্টার ও সার্চ">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="searchInput" placeholder="ছবি, ভিডিও, অ্যালবাম, তারিখ দিয়ে খুঁজুন..." aria-label="সার্চ করুন">
+      </div>
+      <div class="filter-group">
+        <select id="typeFilter" class="filter-select" aria-label="টাইপ ফিল্টার">
+          <option value="all">সব টাইপ</option>
+          <option value="photo">ছবি</option>
+          <option value="video">ভিডিও</option>
+        </select>
+        <select id="albumFilter" class="filter-select" aria-label="অ্যালবাম ফিল্টার">
+          <option value="all">সব অ্যালবাম</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="ভিউ মোড">
+          <button type="button" class="active" data-view="grid" aria-label="গ্রিড ভিউ">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button type="button" data-view="list" aria-label="লিস্ট ভিউ">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="galleryGrid" role="list" aria-label="মেমরি গ্যালারি">
+    </div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <h3>কোনো মেমরি পাওয়া যায়নি</h3>
+      <p>ফিল্টার বা সার্চ পরিবর্তন করে আবার চেষ্টা করুন</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>হাস্টেল মেমরিস &copy; 2025 — বন্ধুদের স্মৃতির জন্য তৈরি</p>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="মিডিয়া ভিউয়ার">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="বন্ধ করুন">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <button class="modal-nav prev" id="modalPrev" aria-label="পূর্বের">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="modal-nav next" id="modalNext" aria-label="পরবর্তী">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <img class="modal-media" id="modalImg" src="" alt="" style="display:none">
+      <video class="modal-media" id="modalVideo" src="" controls style="display:none"></video>
+      <audio class="modal-media" id="modalAudio" src="" controls style="display:none"></audio>
+      <div class="modal-info" id="modalInfo"></div>
+      <div class="modal-counter" id="modalCounter"></div>
+    </div>
+  </div>
+
+  <aside class="info-panel" id="infoPanel" aria-label="মেমরি বিবরণ">
+    <div class="info-header">
+      <h3>বিবরণ</h3>
+      <button class="btn btn-icon" id="infoClose" aria-label="বন্ধ করুন">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="info-content" id="infoContent"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Build / node
+node_modules/
+build/
+package-lock.json
+
+# Cloud / tooling caches
+.claude/
+.remotion/
+.agents/
+.cache/
+.vercel/
+.wrangler/
+
+# Downloaded raw media & scratch (big files, don't commit)
+MedyaDown/
+public/
+src/
+downloads/
+scratch-heic/
+nul
+*.log
