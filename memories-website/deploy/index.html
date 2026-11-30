@@ -239,15 +239,18 @@
       background: var(--bg-elevated);
     }
 
-    .card-media img, .card-media video {
+    .card-media img, .card-media video, .card-media .audio-placeholder {
       width: 100%; height: 100%; object-fit: cover;
       transition: transform 0.4s var(--transition);
     }
 
     .memory-card:hover .card-media img,
-    .memory-card:hover .card-media video {
+    .memory-card:hover .card-media video,
+    .memory-card:hover .card-media .audio-placeholder {
       transform: scale(1.05);
     }
+
+    .badge-audio { background: rgba(102, 126, 234, 0.9); color: white; }
 
     .card-badge {
       position: absolute; top: 0.75rem; left: 0.75rem;
@@ -578,6 +581,7 @@
           <option value="all">সব টাইপ</option>
           <option value="photo">ছবি</option>
           <option value="video">ভিডিও</option>
+          <option value="audio">অডিও</option>
         </select>
         <select id="albumFilter" class="filter-select" aria-label="অ্যালবাম ফিল্টার">
           <option value="all">সব অ্যালবাম</option>

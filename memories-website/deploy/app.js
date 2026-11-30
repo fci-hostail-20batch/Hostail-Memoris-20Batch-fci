@@ -54,18 +54,20 @@ async function loadMediaData() {
         const fileId = driveManifest[item.filename];
         if (fileId) {
           thumbnailUrl = driveThumbUrl(fileId, 'w800');    // grid thumbnail
-          url = driveThumbUrl(fileId, 'w4000');            // full-size for modal (larger thumbnail, no CORS issues)
-          // Store download URL separately for download button
+          url = driveThumbUrl(fileId, 'w4000');            // full-size for modal
           downloadUrl = driveFullUrl(fileId);
         } else {
-          // Fallback to local (shouldn't happen for 295 matched)
           thumbnailUrl = `/hostel-memories/public${item.thumbnailUrl}`;
           url = `/hostel-memories/public${item.url}`;
           downloadUrl = url;
         }
+      } else if (item.type === 'audio') {
+        // AUDIO: local m4a file
+        thumbnailUrl = `/hostel-memories/public/media/thumbs/audio-placeholder.jpg`;
+        url = `/hostel-memories/public/media/audio/${encodeURIComponent(item.filename)}`;
+        downloadUrl = url;
       } else {
         // VIDEO: keep local path for now (deferred to YouTube later)
-        // On deployed Pages, this will be a placeholder — we'll swap when YouTube IDs exist
         thumbnailUrl = `/hostel-memories/public${item.thumbnailUrl}`;
         url = `/hostel-memories/public${item.url}`;
         downloadUrl = url;
@@ -73,7 +75,7 @@ async function loadMediaData() {
 
       return {
         id: item.id,
-        type: isPhoto ? 'photo' : 'video',
+        type: item.type,
         filename: item.filename,
         url: url,
         thumbnailUrl: thumbnailUrl,
