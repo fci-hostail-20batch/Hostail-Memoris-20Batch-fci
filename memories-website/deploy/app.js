@@ -62,14 +62,14 @@ async function loadMediaData() {
           downloadUrl = url;
         }
       } else if (item.type === 'audio') {
-        // AUDIO: local m4a file
-        thumbnailUrl = `/hostel-memories/public/media/thumbs/audio-placeholder.jpg`;
-        url = `/hostel-memories/public/media/audio/${encodeURIComponent(item.filename)}`;
+        // AUDIO: local m4a file (site root = CF Pages output dir)
+        thumbnailUrl = `/media/thumbs/audio-placeholder.jpg`;
+        url = `/media/audio/${encodeURIComponent(item.filename)}`;
         downloadUrl = url;
       } else {
         // VIDEO: keep local path for now (deferred to YouTube later)
-        thumbnailUrl = `/hostel-memories/public${item.thumbnailUrl}`;
-        url = `/hostel-memories/public${item.url}`;
+        thumbnailUrl = item.thumbnailUrl;
+        url = item.url;
         downloadUrl = url;
       }
 

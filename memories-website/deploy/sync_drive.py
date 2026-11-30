@@ -103,8 +103,22 @@ def main():
             "tags": ["সাধারণ"],
         })
 
+    # Preserve local (non-Drive) video/audio items from the previous gallery.json
+    # unless Drive now has a file with the same name (future: those switch to Drive)
+    old_gallery = []
+    old_path = Path(__file__).parent / "gallery.json"
+    if old_path.exists():
+        try:
+            old_gallery = json.loads(old_path.read_text(encoding="utf-8"))
+        except Exception:
+            old_gallery = []
+    drive_names = set(manifest)
+    preserved = [g for g in old_gallery
+                 if g.get("type") in ("video", "audio") and g.get("filename") not in drive_names]
+
     # Sort by date desc
-    gallery.sort(key=lambda x: x.get("takenAt", ""), reverse=True)
+    gallery = preserved + gallery
+    gallery.sort(key=lambda x: x.get("takenAt") or x.get("uploadedAt") or "", reverse=True)
 
     # Write files
     deploy_dir = Path(__file__).parent
