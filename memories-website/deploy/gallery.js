@@ -131,8 +131,8 @@ function renderGrid() {
       badgeText = 'ছবি';
       badgeClass = 'badge-photo';
     } else if (isVideo) {
-      mediaHtml = `<video src="${media.thumbnailUrl}" muted playsinline preload="metadata" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"></video>
-             <img src="${media.thumbnailUrl}" alt="${media.caption || media.filename}" loading="lazy" style="display:none" onerror="this.src='${media.url}'">`;
+      mediaHtml = `<img src="${media.thumbnailUrl}" alt="${media.caption || media.filename}" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="this.remove(); this.nextElementSibling.style.display='flex'">
+             <div style="display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-weight:bold">🎬 ভিডিও</div>`;
       badgeText = 'ভিডিও';
       badgeClass = 'badge-video';
     } else if (isAudio) {
