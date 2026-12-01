@@ -533,7 +533,7 @@
   </style>
 </head>
 <body>
-  <a href="#main" class="skip-link">মূল কন্টেন্টে যান</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
   <header>
     <div class="header-inner">
@@ -545,7 +545,7 @@
             <path d="M12 8v4l3 3"/>
           </svg>
         </div>
-        <span>হাস্টেল মেমরিস</span>
+        <span>Hostel Memories</span>
       </a>
       <div class="header-actions">
         <button class="btn btn-primary" id="downloadAllBtn">
@@ -554,9 +554,9 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          সব ডাউনলোড
+          Download All
         </button>
-        <button class="btn btn-icon" id="themeToggle" aria-label="থিম পরিবর্তন করুন">
+        <button class="btn btn-icon" id="themeToggle" aria-label="Toggle Theme">
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/>
@@ -582,30 +582,30 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
         </svg>
-        প্রিমিয়াম ডিজিটাল মেমরি আর্কাইভ
+        Premium Digital Memory Archive
       </div>
-      <h1 id="hero-title">প্রতি মুহূর্তের একটি গল্প।<br><span class="accent">প্রতি স্মৃতি সুযোগ পায়।</span></h1>
-      <p>বন্ধুদের সাথে হাস্টেল ও কলেজ জীবনের সব সুন্দর মুহূর্ত এখানে সংরক্ষিত। উন্নত ডিজাইন, স্মুথ ভিডিও প্লে, HD ছবি এবং পূর্ণ বিবরণের সাথে।</p>
+      <h1 id="hero-title">Every moment tells a story.<br><span class="accent">Every memory finds its place.</span></h1>
+      <p>All the beautiful moments of hostel and college life with friends, preserved here. Premium design, smooth video play, HD photos, and full details.</p>
       <div class="hero-stats" role="list" aria-label="স্ট্যাটিস্টিক্স">
         <div class="stat" role="listitem">
           <div class="stat-value" id="totalPhotos">0</div>
-          <div class="stat-label">ছবি</div>
+          <div class="stat-label">Photos</div>
         </div>
         <div class="stat" role="listitem">
           <div class="stat-value" id="totalVideos">0</div>
-          <div class="stat-label">ভিডিও</div>
+          <div class="stat-label">Videos</div>
         </div>
         <div class="stat" role="listitem">
           <div class="stat-value" id="totalAudio">0</div>
-          <div class="stat-label">অডিও</div>
+          <div class="stat-label">Audio</div>
         </div>
         <div class="stat" role="listitem">
           <div class="stat-value" id="totalAlbums">0</div>
-          <div class="stat-label">অ্যালবাম</div>
+          <div class="stat-label">Albums</div>
         </div>
         <div class="stat" role="listitem">
           <div class="stat-value" id="totalSize">0 GB</div>
-          <div class="stat-label">মোট আকার</div>
+          <div class="stat-label">Total Size</div>
         </div>
       </div>
     </section>
@@ -615,54 +615,54 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input type="search" id="searchInput" placeholder="ছবি, ভিডিও, অ্যালবাম, তারিখ দিয়ে খুঁজুন..." aria-label="সার্চ করুন">
+        <input type="search" id="searchInput" placeholder="Search photos, videos, albums, dates..." aria-label="Search">
       </div>
       <div class="filter-group">
-        <select id="typeFilter" class="filter-select" aria-label="টাইপ ফিল্টার">
-          <option value="all">সব টাইপ</option>
-          <option value="photo">ছবি</option>
-          <option value="video">ভিডিও</option>
-          <option value="audio">অডিও</option>
+        <select id="typeFilter" class="filter-select" aria-label="Type Filter">
+          <option value="all">All Types</option>
+          <option value="photo">Photos</option>
+          <option value="video">Videos</option>
+          <option value="audio">Audio</option>
         </select>
-        <select id="albumFilter" class="filter-select" aria-label="অ্যালবাম ফিল্টার">
-          <option value="all">সব অ্যালবাম</option>
+        <select id="albumFilter" class="filter-select" aria-label="Album Filter">
+          <option value="all">All Albums</option>
         </select>
-        <div class="view-toggle" role="group" aria-label="ভিউ মোড">
-          <button type="button" class="active" data-view="grid" aria-label="গ্রিড ভিউ">
+        <div class="view-toggle" role="group" aria-label="View Mode">
+          <button type="button" class="active" data-view="grid" aria-label="Grid View">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           </button>
-          <button type="button" data-view="list" aria-label="লিস্ট ভিউ">
+          <button type="button" data-view="list" aria-label="List View">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
         </div>
       </div>
     </div>
 
-    <div class="grid" id="galleryGrid" role="list" aria-label="মেমরি গ্যালারি">
+    <div class="grid" id="galleryGrid" role="list" aria-label="Memory Gallery">
     </div>
 
     <div class="empty-state" id="emptyState" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <h3>কোনো মেমরি পাওয়া যায়নি</h3>
-      <p>ফিল্টার বা সার্চ পরিবর্তন করে আবার চেষ্টা করুন</p>
+      <h3>No memories found</h3>
+      <p>Try changing filters or search</p>
     </div>
   </main>
 
   <footer>
-    <p>হাস্টেল মেমরিস &copy; 2025 — বন্ধুদের স্মৃতির জন্য তৈরি</p>
+    <p>Hostel Memories &copy; 2025 — Made for friends' memories</p>
   </footer>
 
-  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="মিডিয়া ভিউয়ার">
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Media Viewer">
     <div class="modal">
-      <button class="modal-close" id="modalClose" aria-label="বন্ধ করুন">
+      <button class="modal-close" id="modalClose" aria-label="Close">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <button class="modal-nav prev" id="modalPrev" aria-label="পূর্বের">
+      <button class="modal-nav prev" id="modalPrev" aria-label="Previous">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <button class="modal-nav next" id="modalNext" aria-label="পরবর্তী">
+      <button class="modal-nav next" id="modalNext" aria-label="Next">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
       <img class="modal-media" id="modalImg" src="" alt="" style="display:none">
@@ -673,10 +673,10 @@
     </div>
   </div>
 
-  <aside class="info-panel" id="infoPanel" aria-label="মেমরি বিবরণ">
+  <aside class="info-panel" id="infoPanel" aria-label="Memory Details">
     <div class="info-header">
-      <h3>বিবরণ</h3>
-      <button class="btn btn-icon" id="infoClose" aria-label="বন্ধ করুন">
+      <h3>Details</h3>
+      <button class="btn btn-icon" id="infoClose" aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>

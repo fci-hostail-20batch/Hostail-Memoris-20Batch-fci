@@ -72,13 +72,13 @@ function formatRelativeTime(dateStr) {
     const now = new Date();
     const diff = now - date;
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    if (days === 0) return 'আজ';
-    if (days === 1) return 'গতকাল';
-    if (days < 7) return `${days} দিন আগে`;
-    if (days < 30) return `${Math.floor(days / 7)} সপ্তাহ আগে`;
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return `${days} days ago`;
+    if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
     const months = Math.floor(days / 30);
-    if (months < 12) return `${months} মাস আগে`;
-    return `${Math.floor(days / 365)} বছর আগে`;
+    if (months < 12) return `${months} months ago`;
+    return `${Math.floor(days / 365)} years ago`;
   } catch { return ''; }
 }
 
@@ -104,7 +104,7 @@ function updateStats(data) {
 function populateAlbumFilter(data) {
   const albums = getUniqueAlbums(data);
   albumFilter.innerHTML = albums.map(a => 
-    `<option value="${a}">${a === 'all' ? 'সব অ্যালবাম' : a}</option>`
+    `<option value="${a}">${a === 'all' ? 'All Albums' : a}</option>`
   ).join('');
 }
 
@@ -128,16 +128,16 @@ function renderGrid() {
 
     if (isPhoto) {
       mediaHtml = `<img src="${media.thumbnailUrl}" alt="${media.caption || media.filename}" loading="lazy" onerror="this.src='${media.url}'">`;
-      badgeText = 'ছবি';
+      badgeText = 'Photo';
       badgeClass = 'badge-photo';
     } else if (isVideo) {
       mediaHtml = `<img src="${media.thumbnailUrl}" alt="${media.caption || media.filename}" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="this.remove(); this.nextElementSibling.style.display='flex'">
-             <div style="display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-weight:bold">🎬 ভিডিও</div>`;
-      badgeText = 'ভিডিও';
+             <div style="display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-weight:bold">🎬 Video</div>`;
+      badgeText = 'Video';
       badgeClass = 'badge-video';
     } else if (isAudio) {
       mediaHtml = `<div class="audio-placeholder" style="display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-weight:bold;">🎵</div>`;
-      badgeText = 'অডিও';
+      badgeText = 'Audio';
       badgeClass = 'badge-audio';
     }
 
@@ -147,19 +147,19 @@ function renderGrid() {
              data-id="${media.id}"
              tabindex="0"
              role="listitem"
-             aria-label="${isPhoto ? 'ছবি' : isVideo ? 'ভিডিও' : 'অডিও'}: ${media.caption || media.filename}">
+             aria-label="${isPhoto ? 'Photo' : isVideo ? 'Video' : 'Audio'}: ${media.caption || media.filename}">
       <div class="card-media">
         ${mediaHtml}
         <span class="card-badge ${badgeClass}">${badgeText}</span>
         ${isVideo ? `
           <div class="card-play">
-            <button class="play-btn" aria-label="প্লে করুন">
+            <button class="play-btn" aria-label="Play">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             </button>
           </div>
         ` : ''}
         <button class="card-favorite ${media.isFavorite ? 'active' : ''}"
-                aria-label="${media.isFavorite ? 'ফেভেরিট থেকে সরান' : 'ফেভেরিট যোগ করুন'}"
+                aria-label="${media.isFavorite ? 'Remove from favorites' : 'Add to favorites'}"
                 data-action="favorite">
           <svg viewBox="0 0 24 24" fill="${media.isFavorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -213,10 +213,10 @@ function toggleFavorite(index, cardEl) {
   // Update UI
   const favBtn = cardEl.querySelector('[data-action="favorite"]');
   favBtn.classList.toggle('active', media.isFavorite);
-  favBtn.setAttribute('aria-label', media.isFavorite ? 'ফেভেরিট থেকে সরান' : 'ফেভেরিট যোগ করুন');
+  favBtn.setAttribute('aria-label', media.isFavorite ? 'Remove from favorites' : 'Add to favorites');
   favBtn.querySelector('svg').setAttribute('fill', media.isFavorite ? 'currentColor' : 'none');
   
-  showToast(media.isFavorite ? 'ফেভেরিটে যোগ হয়েছে' : 'ফেভেরিট থেকে সরানো হয়েছে', true);
+  showToast(media.isFavorite ? 'Added to favorites' : 'Removed from favorites', true);
 }
 
 // ============ FILTERING ============
@@ -317,45 +317,45 @@ function openInfoPanel(index) {
   isInfoOpen = true;
   infoContent.innerHTML = `
     <div class="info-section">
-      <h4>বেসিক তথ্য</h4>
+      <h4>Basic Info</h4>
       <div class="info-grid">
         <div class="info-item">
-          <div class="info-label">ফাইল নাম</div>
+          <div class="info-label">Filename</div>
           <div class="info-value">${media.filename}</div>
         </div>
         <div class="info-item">
-          <div class="info-label">টাইপ</div>
-          <div class="info-value">${media.type === 'photo' ? 'ছবি (Photo)' : 'ভিডিও (Video)'}</div>
+          <div class="info-label">Type</div>
+          <div class="info-value">${media.type === 'photo' ? 'Photo' : 'Video'}</div>
         </div>
         <div class="info-item">
-          <div class="info-label">আকার</div>
+          <div class="info-label">Size</div>
           <div class="info-value">${formatFileSize(media.size)}</div>
         </div>
         <div class="info-item">
-          <div class="info-label">আপলোড তারিখ</div>
+          <div class="info-label">Uploaded</div>
           <div class="info-value">${formatDateBN(media.uploadedAt)}</div>
         </div>
         ${media.takenAt ? `
         <div class="info-item">
-          <div class="info-label">নেওয়ার তারিখ</div>
+          <div class="info-label">Taken</div>
           <div class="info-value">${formatDateBN(media.takenAt)}</div>
         </div>
         ` : ''}
         ${media.album ? `
         <div class="info-item">
-          <div class="info-label">অ্যালবাম</div>
+          <div class="info-label">Album</div>
           <div class="info-value">${media.album}</div>
         </div>
         ` : ''}
         ${media.width && media.height ? `
         <div class="info-item">
-          <div class="info-label">রেজোলিউশন</div>
+          <div class="info-label">Resolution</div>
           <div class="info-value">${media.width} × ${media.height}</div>
         </div>
         ` : ''}
         ${media.duration ? `
         <div class="info-item">
-          <div class="info-label">দৈর্ঘ্য</div>
+          <div class="info-label">Duration</div>
           <div class="info-value">${Math.floor(media.duration / 60)}:${String(media.duration % 60).padStart(2, '0')}</div>
         </div>
         ` : ''}
@@ -363,22 +363,22 @@ function openInfoPanel(index) {
     </div>
     ${media.tags.length > 0 ? `
     <div class="info-section">
-      <h4>ট্যাগস</h4>
+      <h4>Tags</h4>
       <div class="tags">
         ${media.tags.map(t => `<span class="tag">#${t}</span>`).join('')}
       </div>
     </div>
     ` : ''}
     <div class="info-section">
-      <h4>অ্যাকশন</h4>
+      <h4>Actions</h4>
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
         <button class="btn btn-primary" style="flex:1" onclick="downloadMedia('${media.id}')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          ডাউনলোড
+          Download
         </button>
         <button class="btn btn-secondary" style="flex:1" onclick="shareMedia('${media.id}')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          শেয়ার
+          Share
         </button>
       </div>
     </div>
@@ -409,7 +409,7 @@ window.downloadMedia = function(mediaId) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  showToast(`${media.filename} ডাউনলোড শুরু হয়েছে`, true);
+  showToast(`${media.filename} download started`, true);
 };
 
 window.shareMedia = function(mediaId) {
@@ -419,12 +419,12 @@ window.shareMedia = function(mediaId) {
   if (navigator.share) {
     navigator.share({
       title: media.caption || media.filename,
-      text: `হাস্টেল মেমরিস থেকে: ${media.caption || media.filename}`,
+      text: `From Hostel Memories: ${media.caption || media.filename}`,
       url: media.url
     }).catch(() => {});
   } else {
     navigator.clipboard.writeText(media.url).then(() => {
-      showToast('লিংক কপি হয়েছে', true);
+      showToast('Link copied', true);
     });
   }
 };
@@ -486,7 +486,7 @@ function initEventListeners() {
   
   // Download all
   downloadAllBtn.addEventListener('click', () => {
-    showToast('সব ডাউনলোড ফিচার শীঘ্রই আসছে', false);
+    showToast('Download all feature coming soon', false);
   });
   
   // Keyboard
