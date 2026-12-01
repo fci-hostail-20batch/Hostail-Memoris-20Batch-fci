@@ -15,11 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: cloudflare/pages-action@v1
+      - uses: cloudflare/pages-action@1
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           projectName: hostel-memories
           directory: memories-website/deploy
-          # Do not rewrite URLs — the app uses client-side routing with manifest-driven data
           compatibilityDate: '2024-01-01'
