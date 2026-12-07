@@ -34,8 +34,19 @@ async function loadMediaData() {
     const manifestResp = await fetch('drive_manifest.json');
     const driveManifest = manifestResp.ok ? await manifestResp.json() : {};
 
-    const media = galleryData.map((item, index) => {
+    // Local (non-YouTube) videos can't be served from CF Pages — drop them, keep everything else
+    let droppedLocal = 0;
+    const items = galleryData.filter(item => {
+      if (item.type === 'video' && !String(item.thumbnailUrl || '').includes('img.youtube.com')) {
+        droppedLocal++;
+        return false;
+      }
+      return true;
+    });
+
+    const media = items.map((item, index) => {
       const isPhoto = item.type === 'photo';
+      const isYouTube = !!(item.isYouTube || String(item.filename || '').startsWith('youtube_'));
       const size = item.size || (isPhoto ? 2000000 : 20000000);
 
       const width = isPhoto ? (item.exif?.width || 1920) : 1920;
@@ -88,6 +99,7 @@ async function loadMediaData() {
         height: height,
         duration: item.duration || (isPhoto ? 0 : Math.floor(Math.random() * 300) + 10),
         isFavorite: item.isFavorite || false,
+        isYouTube: isYouTube,
         tags: item.tags && item.tags.length > 0 ? item.tags : [item.album || 'সাধারণ'],
         exif: item.exif || {},
         // Track source for potential video swap
@@ -101,7 +113,7 @@ async function loadMediaData() {
     // Sort by date descending
     media.sort((a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime());
 
-    console.log(`Loaded ${media.filter(m => m.type === 'photo').length} photos (Drive) and ${media.filter(m => m.type === 'video').length} videos (local placeholder)`);
+    console.log(`Loaded ${media.filter(m => m.type === 'photo').length} photos, ${media.filter(m => m.type === 'video').length} YouTube videos; ${droppedLocal} local videos dropped (not hostable)`);
     return media;
 
   } catch (error) {

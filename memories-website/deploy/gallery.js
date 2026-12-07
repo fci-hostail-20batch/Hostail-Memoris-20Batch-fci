@@ -249,6 +249,11 @@ function debounce(fn, delay) {
 }
 
 // ============ MODAL ============
+function clearYouTubeModal() {
+  const existing = document.getElementById('modalYouTube');
+  if (existing) existing.remove();
+}
+
 function openModal(index) {
   currentIndex = index;
   isModalOpen = true;
@@ -264,6 +269,7 @@ function closeModal() {
   modalVideo.pause();
   modalVideo.src = '';
   modalImg.src = '';
+  clearYouTubeModal();
   if (modalAudio) {
     modalAudio.pause();
     modalAudio.src = '';
@@ -273,16 +279,30 @@ function closeModal() {
 function updateModal() {
   const media = filteredMedia[currentIndex];
   if (!media) return;
-  
+
   // Update counter
   modalCounter.textContent = `${currentIndex + 1} / ${filteredMedia.length}`;
-  
+
   // Update info
   modalInfo.textContent = `${media.caption || media.filename} ${media.album ? '· ' + media.album : ''} ${media.takenAt ? '· ' + formatDateBN(media.takenAt) : ''}`;
-  
+
   // Load media
+  clearYouTubeModal();
   if (modalAudio) modalAudio.style.display = 'none';
-  if (media.type === 'photo') {
+  if (media.isYouTube) {
+    modalImg.style.display = 'none';
+    modalVideo.style.display = 'none';
+    const id = String(media.id).replace('youtube_', '');
+    const iframe = document.createElement('iframe');
+    iframe.id = 'modalYouTube';
+    iframe.className = 'modal-media';
+    iframe.src = `https://www.youtube.com/embed/${id}?autoplay=0`;
+    iframe.title = 'YouTube video player';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.style.display = 'block';
+    modalImg.parentElement.appendChild(iframe);
+  } else if (media.type === 'photo') {
     modalVideo.style.display = 'none';
     modalImg.style.display = 'block';
     modalImg.src = media.url;
