@@ -63,6 +63,10 @@ def main():
             "type": "video",
             "id": vid,
             "title": "",
+            "url": f"https://www.youtube.com/watch?v={vid}",
+            "thumbnailUrl": f"https://img.youtube.com/vi/{vid}/maxresdefault.jpg",
+            "isYouTube": True,
+            "filename": f"youtube_{vid}",
             "description": "",
             "publishedAt": ""
         })
@@ -73,3 +77,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
