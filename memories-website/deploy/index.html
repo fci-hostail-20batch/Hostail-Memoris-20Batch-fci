@@ -531,10 +531,93 @@
     .toast.success { border-color: var(--success); }
     .toast svg { width: 20px; height: 20px; flex-shrink: 0; }
     .toast.success svg { color: var(--success); }
+
+    /* ===== Secure PIN Access Gate ===== */
+    .pg-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(8, 8, 12, 0.72);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      transition: opacity 0.4s var(--transition), visibility 0.4s var(--transition);
+    }
+    .pg-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .pg-card {
+      width: 100%; max-width: 380px;
+      background: var(--glass-panel);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg), 0 0 60px var(--glow);
+      padding: 2.5rem 2rem 2rem; text-align: center;
+      animation: pg-in 0.45s var(--transition);
+    }
+    @keyframes pg-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .pg-icon {
+      width: 56px; height: 56px; margin: 0 auto 1rem; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent), #ff8c00); color: var(--bg);
+      box-shadow: 0 0 24px var(--glow);
+    }
+    .pg-icon svg { width: 26px; height: 26px; }
+    .pg-title { font-family: var(--font-bn); font-weight: 600; font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .pg-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.6; }
+    .pg-digits { display: flex; gap: 0.625rem; justify-content: center; margin-bottom: 1.5rem; }
+    .pg-digit {
+      width: 58px; height: 64px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text);
+      text-align: center; font-size: 1.5rem; font-weight: 600; font-family: var(--font-ui);
+      caret-color: var(--accent); transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .pg-digit:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+    .pg-digit.err { border-color: var(--danger); }
+    .pg-unlock {
+      width: 100%; padding: 0.875rem; border: none; border-radius: var(--radius);
+      background: var(--accent); color: var(--bg);
+      font-family: var(--font-bn); font-weight: 600; font-size: 1rem; cursor: pointer;
+      transition: all var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .pg-unlock:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow); }
+    .pg-unlock:disabled { opacity: 0.6; cursor: not-allowed; }
+    .pg-spin { width: 18px; height: 18px; border: 2.5px solid rgba(0,0,0,0.25); border-top-color: var(--bg); border-radius: 50%; animation: pg-spin 0.7s linear infinite; }
+    @keyframes pg-spin { to { transform: rotate(360deg); } }
+    .pg-msg { min-height: 1.1rem; margin-top: 1rem; font-size: 0.8125rem; color: var(--danger); }
+    .pg-msg.ok { color: var(--success); }
+    .pg-shake { animation: pg-shake 0.4s; }
+    @keyframes pg-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+    @media (max-width: 480px) {
+      .pg-card { padding: 2rem 1.25rem 1.5rem; }
+      .pg-digit { width: 52px; height: 58px; font-size: 1.35rem; }
+    }
   </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="pg-overlay" id="pinGate" aria-hidden="false" role="dialog" aria-modal="true" aria-labelledby="pgTitle">
+    <div class="pg-card" id="pgCard">
+      <div class="pg-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h2 class="pg-title" id="pgTitle">Hostel Memories</h2>
+      <p class="pg-sub">এটি একটি প্রাইভেট মেমোরি আর্কাইভ।<br>কন্টেন্ট দেখতে আপনার ৪-সংখ্যার PIN দিন।</p>
+      <div class="pg-digits" id="pgDigits">
+        <input class="pg-digit" inputmode="numeric" maxlength="1" aria-label="PIN digit 1" autocomplete="off">
+        <input class="pg-digit" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" autocomplete="off">
+        <input class="pg-digit" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" autocomplete="off">
+        <input class="pg-digit" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" autocomplete="off">
+      </div>
+      <button class="pg-unlock" id="pgUnlock" type="button">
+        <span id="pgUnlockLabel">Unlock</span>
+        <span class="pg-spin" id="pgSpin" style="display:none" aria-hidden="true"></span>
+      </button>
+      <div class="pg-msg" id="pgMsg" role="alert"></div>
+    </div>
+  </div>
 
   <header>
     <div class="header-inner">
@@ -691,5 +774,100 @@
 
   <script src="app.js"></script>
   <script src="gallery.js"></script>
+  <script>
+  (function () {
+    var overlay = document.getElementById('pinGate');
+    if (!overlay) return;
+    var digits = Array.prototype.slice.call(document.querySelectorAll('#pgDigits .pg-digit'));
+    var btn = document.getElementById('pgUnlock');
+    var label = document.getElementById('pgUnlockLabel');
+    var spin = document.getElementById('pgSpin');
+    var msg = document.getElementById('pgMsg');
+    var card = document.getElementById('pgCard');
+
+    function readPin() { return digits.map(function (d) { return d.value; }).join(''); }
+
+    function setBusy(b) {
+      btn.disabled = b;
+      spin.style.display = b ? '' : 'none';
+      label.textContent = b ? 'Unlocking…' : 'Unlock';
+    }
+    function showErr(t) {
+      msg.textContent = t;
+      msg.classList.remove('ok');
+      card.classList.remove('pg-shake'); void card.offsetWidth; card.classList.add('pg-shake');
+      digits.forEach(function (d) { d.classList.add('err'); setTimeout(function () { d.classList.remove('err'); }, 600); });
+    }
+    function unlock() {
+      overlay.classList.add('hidden');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // digit input UX
+    digits.forEach(function (d, i) {
+      d.addEventListener('input', function () {
+        d.value = d.value.replace(/\D/g, '').slice(0, 1);
+        if (d.value && i < 3) digits[i + 1].focus();
+      });
+      d.addEventListener('keydown', function (e) {
+        if (e.key === 'Backspace' && !d.value && i > 0) digits[i - 1].focus();
+        if (e.key === 'Enter') { e.preventDefault(); btn.click(); }
+      });
+      d.addEventListener('paste', function (e) {
+        e.preventDefault();
+        var v = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+        digits.forEach(function (dd, j) { dd.value = v[j] || ''; });
+        (digits[Math.min(v.length, 3)] || digits[0]).focus();
+      });
+    });
+
+    btn.addEventListener('click', function () {
+      var pin = readPin();
+      if (pin.length !== 4) { showErr('PIN ৪ সংখ্যার হতে হবে।'); return; }
+      setBusy(true);
+      fetch('/api/pin-check', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pin: pin })
+      }).then(function (r) {
+        return r.json().then(function (b) { return { ok: r.ok, b: b }; });
+      }).then(function (res) {
+        setBusy(false);
+        if (res.b && res.b.unlocked) { unlock(); }
+        else if (res.b && res.b.locked) {
+          var s = res.b.retryIn;
+          showErr('অনেকবার ভুল চেষ্টা হয়েছে। আবার চেষ্টা করুন ' + s + ' সেকেন্ড পরে।');
+          digits.forEach(function (d) { d.value = ''; });
+        } else {
+          showErr('ভুল PIN। আবার চেষ্টা করুন।');
+          digits.forEach(function (d) { d.value = ''; });
+          digits[0].focus();
+        }
+      }).catch(function () {
+        setBusy(false);
+        showErr('সার্ভারে সংযোগ করা যাচ্ছে না।');
+      });
+    });
+
+    // initial session check — FAIL-OPEN: only lock when the server endpoint clearly
+    // answers with a valid 200 JSON {unlocked:false}. If /api/pin-check is missing
+    // (function not yet deployed, so it falls through to index.html), returns 5xx,
+    // or is unreachable, leave the site open exactly as it is today. This guarantees
+    // the deployment can never lock visitors out if the function is absent.
+    fetch('/api/pin-check', { method: 'GET' })
+      .then(function (r) {
+        if (!r.ok) { unlock(); return; }              // 4xx/5xx (incl. unset HM_PIN => 500) => open
+        return r.json().then(function (b) {
+          if (b && typeof b.unlocked === 'boolean') {
+            if (b.unlocked) { unlock(); return; }      // valid session cookie
+            document.body.style.overflow = 'hidden';   // actively locked by a live function
+            digits[0].focus();
+          } else { unlock(); }                         // unexpected shape => open
+        });
+      })
+      .catch(function () { unlock(); });               // endpoint fell through to HTML / network error => open
+  })();
+  </script>
 </body>
 </html>
