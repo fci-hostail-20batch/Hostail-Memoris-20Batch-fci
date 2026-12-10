@@ -829,7 +829,8 @@
       fetch('/api/pin-check', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ pin: pin })
+        body: JSON.stringify({ pin: pin }),
+        cache: 'no-store'
       }).then(function (r) {
         return r.json().then(function (b) { return { ok: r.ok, b: b }; });
       }).then(function (res) {
@@ -855,7 +856,7 @@
     // (function not yet deployed, so it falls through to index.html), returns 5xx,
     // or is unreachable, leave the site open exactly as it is today. This guarantees
     // the deployment can never lock visitors out if the function is absent.
-    fetch('/api/pin-check', { method: 'GET' })
+    fetch('/api/pin-check', { method: 'GET', cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) { unlock(); return; }              // 4xx/5xx (incl. unset HM_PIN => 500) => open
         return r.json().then(function (b) {
