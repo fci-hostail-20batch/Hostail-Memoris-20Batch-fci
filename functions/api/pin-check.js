@@ -9,10 +9,7 @@ const FAIL_MAX = 5;          // wrong attempts before a cooldown lockout
 const COOLDOWN_MS = 60000;   // lockout window
 const SESSION_TTL_S = 30 * 24 * 60 * 60; // 30 days
 
-// In-memory rate-limit state. Note (documented limitation): Pages Functions
-// isolates are not shared, so this counter resets on a cold start and is not
-// global across the fleet. It still enforces a per-visitor cooldown in the
-// common warm-isolate case. Upgrade to a KV binding for globally strict limits.
+// In-memory rate-limit state.
 const attempts = new Map();
 
 function visitorIp(req) {
@@ -24,7 +21,6 @@ function visitorIp(req) {
 }
 
 // Deterministic, verifiable session token = HMAC-SHA256(key=PIN, msg=namespace).
-// No plaintext PIN is ever stored or sent; the server can recompute and match.
 async function sessionToken(pin) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(
@@ -41,7 +37,7 @@ function json(payload, status = 200, headers = {}) {
   });
 }
 
-export default async function pinCheck(req, env) {
+async function handle(req, env) {
   const pin = env && env.HM_PIN;
   if (!pin) return json({ error: 'server misconfigured' }, 500);
 
@@ -90,4 +86,14 @@ export default async function pinCheck(req, env) {
         `${COOKIE}=${token}; Path=/; Max-Age=${SESSION_TTL_S}; HttpOnly; Secure; SameSite=Lax`,
     },
   );
+}
+
+// Cloudflare Pages Functions routing: onRequest or onRequestGet/onRequestPost
+export async function onRequest(context) {
+  return handle(context.request, context.env);
+}
+
+// Also keep default export for compatibility
+export default async function pinCheck(req, env) {
+  return handle(req, env);
 }
