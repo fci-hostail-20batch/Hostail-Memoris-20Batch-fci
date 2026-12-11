@@ -1,17 +1,10 @@
-// Cloudflare Pages Function: secure PIN access gate.
-// The PIN value lives ONLY in the HM_PIN Pages Secret — never in any client code.
-// A valid GET/POST sets an HttpOnly session cookie so the PIN is not re-entered
-// on refresh / navigation. Wrong attempts are rate-limited per visitor IP.
-
 const COOKIE = 'hm_access';
-// v2 invalidates every session cookie minted under the old namespace, so a
-// lingering 30-day cookie can no longer keep the gate auto-open.
 const SESSION_NAMESPACE = 'hostel-memories-pin-session-v2';
 const FAIL_MAX = 5;          // wrong attempts before a cooldown lockout
 const COOLDOWN_MS = 60000;   // lockout window
 
 // In-memory rate-limit state.
-const attempts = new Map();
+const attempts = new Map();  // in-memory per-IP rate limit (isolate-limited)
 
 function visitorIp(req) {
   const cf = req.headers.get('cf-connecting-ip');
@@ -21,7 +14,6 @@ function visitorIp(req) {
   return 'unknown';
 }
 
-// Deterministic, verifiable session token = HMAC-SHA256(key=PIN, msg=namespace).
 async function sessionToken(pin) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(
@@ -44,7 +36,6 @@ async function handle(req, env) {
 
   const ip = visitorIp(req);
 
-  // GET: does this visitor already hold a valid session?
   if (req.method === 'GET' || req.method === 'HEAD') {
     const raw = req.headers.get('cookie') || '';
     const m = raw.match(new RegExp('(?:^|; )' + COOKIE + '=([^;]+)'));
@@ -76,16 +67,12 @@ async function handle(req, env) {
     return json({ unlocked: false });
   }
 
-  // Success: clear failures, mint the session cookie.
+  // Success: clear failures.
   attempts.delete(ip);
   const token = await sessionToken(pin);
   return json(
     { unlocked: true },
     200,
-    {
-      'set-cookie':
-        `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax`,
-    },
   );
 }
 

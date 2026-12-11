@@ -851,23 +851,9 @@
       });
     });
 
-    // initial session check — FAIL-OPEN: only lock when the server endpoint clearly
-    // answers with a valid 200 JSON {unlocked:false}. If /api/pin-check is missing
-    // (function not yet deployed, so it falls through to index.html), returns 5xx,
-    // or is unreachable, leave the site open exactly as it is today. This guarantees
-    // the deployment can never lock visitors out if the function is absent.
-    fetch('/api/pin-check', { method: 'GET', cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) { unlock(); return; }              // 4xx/5xx (incl. unset HM_PIN => 500) => open
-        return r.json().then(function (b) {
-          if (b && typeof b.unlocked === 'boolean') {
-            if (b.unlocked) { unlock(); return; }      // valid session cookie
-            document.body.style.overflow = 'hidden';   // actively locked by a live function
-            digits[0].focus();
-          } else { unlock(); }                         // unexpected shape => open
-        });
-      })
-      .catch(function () { unlock(); });               // endpoint fell through to HTML / network error => open
+    // Always require PIN on every load — no auto-unlock from previous session.
+    document.body.style.overflow = 'hidden';
+    digits[0].focus();
   })();
   </script>
 </body>
