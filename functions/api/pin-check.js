@@ -4,10 +4,11 @@
 // on refresh / navigation. Wrong attempts are rate-limited per visitor IP.
 
 const COOKIE = 'hm_access';
-const SESSION_NAMESPACE = 'hostel-memories-pin-session-v1';
+// v2 invalidates every session cookie minted under the old namespace, so a
+// lingering 30-day cookie can no longer keep the gate auto-open.
+const SESSION_NAMESPACE = 'hostel-memories-pin-session-v2';
 const FAIL_MAX = 5;          // wrong attempts before a cooldown lockout
 const COOLDOWN_MS = 60000;   // lockout window
-const SESSION_TTL_S = 30 * 24 * 60 * 60; // 30 days
 
 // In-memory rate-limit state.
 const attempts = new Map();
@@ -83,7 +84,7 @@ async function handle(req, env) {
     200,
     {
       'set-cookie':
-        `${COOKIE}=${token}; Path=/; Max-Age=${SESSION_TTL_S}; HttpOnly; Secure; SameSite=Lax`,
+        `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax`,
     },
   );
 }
