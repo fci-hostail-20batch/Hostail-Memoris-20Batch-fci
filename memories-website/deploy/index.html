@@ -179,7 +179,11 @@
       backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
       box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
+    .stat:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .stat:active { transform: translateY(0); }
 
     .stat-value {
       font-family: var(--font-ui); font-weight: 600; font-size: 2rem; color: var(--accent);
