@@ -479,7 +479,26 @@ function initEventListeners() {
   // Filters
   typeFilter.addEventListener('change', applyFilters);
   albumFilter.addEventListener('change', applyFilters);
-  
+
+  // Stat card click-to-filter
+  const statTargets = {
+    totalPhotos: 'photo',
+    totalVideos: 'video',
+    totalAudio: 'audio',
+  };
+  Object.entries(statTargets).forEach(([id, type]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.cursor = 'pointer';
+    el.parentElement.style.cursor = 'pointer';
+    el.parentElement.addEventListener('click', () => {
+      typeFilter.value = type;
+      applyFilters();
+      // Scroll to grid
+      document.getElementById('galleryGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   // View toggle
   viewButtons.forEach(btn => {
     btn.addEventListener('click', () => {
