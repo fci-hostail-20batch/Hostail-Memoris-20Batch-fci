@@ -28,7 +28,15 @@ def get_service():
     cred = google.oauth2.credentials.Credentials(
         None, refresh_token=refresh_token, token_uri=TOKEN_URI,
         client_id=client_id, client_secret=client_secret, scopes=SCOPES)
-    cred.refresh(google.auth.transport.requests.Request())
+    try:
+        cred.refresh(google.auth.transport.requests.Request())
+    except Exception as e:
+        raise SystemExit(
+            "YouTube OAuth refresh token is expired/revoked (Google revokes "
+            "idle refresh tokens after long gaps). Fix: run "
+            "memories-website/deploy/reauth_youtube.py locally, then update "
+            "the YOUTUBE_REFRESH_TOKEN secret in GitHub Settings -> Secrets. "
+            f"Details: {e}")
     return build("youtube", "v3", credentials=cred)
 
 
